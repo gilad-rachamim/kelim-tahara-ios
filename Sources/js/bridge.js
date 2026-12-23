@@ -36,7 +36,9 @@ var TB = (function () {
   function city(id) { for (var i = 0; i < CITIES.length; i++) if (CITIES[i][0] === id) return CITIES[i]; return CITIES[0]; }
   function geo(id) { var c = city(id); return { lat: c[2], lng: c[3], elev: 0, tz: 'Asia/Jerusalem' }; }
   function gd(d) { return d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear(); }
-  function hm(d) { return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  /* כל הערים בישראל – השעה מוצגת בשעון ישראל גם אם הטלפון באזור זמן אחר */
+  var HM = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  function hm(d) { return HM.format(d); }
   function when(abs, onah) {
     var d = C.describe(abs, onah);
     if (onah === 'day') return 'יום ' + C.DOW[d.dow] + ', ' + d.hebrew + ' (' + gd(d.greg) + ') – ביום, מהנץ עד השקיעה';
