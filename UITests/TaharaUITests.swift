@@ -117,8 +117,11 @@ final class TaharaUITests: XCTestCase {
 
     private func choose(_ preset: String) {
         tap("הגדרות")
+        sleep(1) // לחיצה בזמן שהגיליון עוד עולה הולכת לאיבוד
         tapContaining(preset)
+        sleep(1)
         tap("סגור")
+        XCTAssertTrue(gone(app.buttons["סגור"]), "settings not closed")
     }
 
     private func record() {
