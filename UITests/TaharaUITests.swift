@@ -124,8 +124,13 @@ final class TaharaUITests: XCTestCase {
         XCTAssertTrue(gone(app.buttons["סגור"]), "settings not closed")
     }
 
-    private func record() {
+    private func openAdd() {
         tap("לרשום ראייה")
+        sleep(1) // כמו בהגדרות: לחיצה על "לשמור" בזמן שהגיליון עוד עולה הולכת לאיבוד
+    }
+
+    private func record() {
+        openAdd()
         tap("לשמור")
     }
 
@@ -151,7 +156,7 @@ final class TaharaUITests: XCTestCase {
     func testRecordSightingShowsDatesAndSurvivesRelaunch() {
         launch()
         choose("ספרדים – לפי הרב עובדיה")
-        tap("לרשום ראייה")
+        openAdd()
         XCTAssertTrue(see("(\(dmy(0)))"), "preview of today")
         audit("2-add")
         tap("לשמור")
@@ -195,7 +200,7 @@ final class TaharaUITests: XCTestCase {
     func testEveningOptionCountsAsNextHebrewDay() {
         launch()
         choose("ספרדים – לפי הרב עובדיה")
-        tap("לרשום ראייה")
+        openAdd()
         tapContaining("בערב או בלילה")
         reveal(el("מהשקיעה של יום", " \(dmy(0)) "), "recorded as night starting today")
         tap("לשמור")
