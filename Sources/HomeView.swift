@@ -79,6 +79,8 @@ struct HomeView: View {
                 ForEach(0..<blanks, id: \.self) { _ in Color.clear.frame(height: 48) }
                 ForEach(page.days) { day in cell(day) }
             }
+            // לוח של 7 עמודות: מעבר לגודל הזה המספרים נשברים. התיאור המלא נקרא ב-VoiceOver ובלחיצה
+            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
             if let day = picked {
                 Text(describe(day)).font(.subheadline).foregroundStyle(Color.ink).frame(maxWidth: .infinity, alignment: .leading)
             }
