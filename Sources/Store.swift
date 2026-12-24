@@ -44,7 +44,10 @@ final class Store: ObservableObject {
         update { s in
             s.sightings.append(q)
             Store.sort(&s.sightings)
-            if q.missed != true { s.cycle = Cycle(start: q.abs, hefsek: nil) }
+            // ראייה ישנה שמוסיפים אחר כך לא מחזירה את הטבילה למחזור קודם
+            if q.missed != true, let last = s.sightings.last(where: { $0.missed != true }), s.cycle.start != last.abs {
+                s.cycle = Cycle(start: last.abs, hefsek: nil)
+            }
         }
         return true
     }
