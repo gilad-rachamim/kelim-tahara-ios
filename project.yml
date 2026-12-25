@@ -30,3 +30,28 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hakelim.tahara
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  TaharaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [UnitTests]
+    dependencies: [{target: Tahara}]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+  TaharaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{target: Tahara}]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Tahara
+schemes:
+  Tahara:
+    build:
+      targets: {Tahara: all, TaharaTests: [test], TaharaUITests: [test]}
+    test:
+      targets: [TaharaTests, TaharaUITests]
+    archive:
+      config: Release

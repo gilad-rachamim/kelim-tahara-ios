@@ -24,6 +24,16 @@ struct TaharaApp: App {
     @AppStorage("faceLock") private var faceLock = false
     @State private var locked = UserDefaults.standard.bool(forKey: "faceLock")
 
+    #if DEBUG
+    // בדיקות UI: מתחילים ממצב נקי
+    init() {
+        guard ProcessInfo.processInfo.environment["UITEST_RESET"] == "1", let id = Bundle.main.bundleIdentifier else { return }
+        UserDefaults.standard.removePersistentDomain(forName: id)
+        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        try? FileManager.default.removeItem(at: dir.appendingPathComponent("luach.json"))
+    }
+    #endif
+
     var body: some Scene {
         WindowGroup {
             ZStack {
